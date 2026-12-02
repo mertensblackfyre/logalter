@@ -18,7 +18,7 @@ public:
                    int line) = 0;
 };
 
-} // namespace logalter
+}
 
 #define LOGALTER(logger, level, message)                                       \
   (logger).log(message, level, __FILE__, __LINE__)
