@@ -1,7 +1,5 @@
 ## logalter
 
-============
-
 logalter is a simple and flexible logging system for C++ applications.
 
 ### Features
