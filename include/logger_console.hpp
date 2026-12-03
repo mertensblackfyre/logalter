@@ -5,8 +5,6 @@
 namespace logalter {
 
 class LoggerConsole : public logalter::Logger {
-private:
-  virtual std::string format_timestamp();
 
 public:
   virtual void log(const std::string &message, logalter::LogLevel level,

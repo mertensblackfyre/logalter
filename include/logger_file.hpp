@@ -6,6 +6,7 @@ namespace logalter {
 class LoggerFile : public logalter::Logger {
 private:
   std::FILE *file_path;
+  std::mutex file_mutex_;
 
 public:
   explicit LoggerFile(const char *path, const char *mode);

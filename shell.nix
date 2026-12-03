@@ -3,10 +3,12 @@ let
 in
   pkgs.mkShell {
     packages = [
-     pkgs.gdb
-    pkgs.cmake
-    pkgs.pkg-config
-    pkgs.meson
-    pkgs.ninja
-];
+      pkgs.gcc
+      pkgs.gdb
+      pkgs.cmake
+      pkgs.pkg-config
+      pkgs.meson
+      pkgs.ninja
+      pkgs.fmt
+    ];
   }
