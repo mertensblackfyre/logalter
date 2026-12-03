@@ -1,7 +1,10 @@
 #pragma once
 
 #include <atomic>
+#include <cstdio>
+#include <fstream>
 #include <mutex>
+#include <stdexcept>
 #include <string>
 
 namespace logalter {
