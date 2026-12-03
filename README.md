@@ -23,7 +23,7 @@ logalter is a simple and flexible logging system for C++ applications.
 ### Build and Install
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/mertensblackfyre/logalter
 cd logalter
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
 cmake --build build -j
