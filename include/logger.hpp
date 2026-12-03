@@ -1,5 +1,6 @@
 #pragma once
 
+#include <atomic>
 #include <mutex>
 #include <string>
 
@@ -11,14 +12,22 @@ class Logger {
 protected:
   std::mutex log_mutex;
   std::string loglevel_to_string(LogLevel level);
+  std::atomic<logalter::LogLevel> min_level = LogLevel::INFO;
 
 public:
   virtual ~Logger() = default;
   virtual void log(const std::string &message, LogLevel level, const char *file,
                    int line) = 0;
+  logalter::LogLevel get_min_level() const {
+    return min_level.load(std::memory_order_relaxed);
+  }
+
+  void set_min_level(logalter::LogLevel value) {
+    min_level.store(value, std::memory_order_relaxed);
+  }
 };
 
-}
+} // namespace logalter
 
 #define LOGALTER(logger, level, message)                                       \
   (logger).log(message, level, __FILE__, __LINE__)
